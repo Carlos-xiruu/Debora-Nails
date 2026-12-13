@@ -260,6 +260,22 @@ function ServiceCard({ service, isPackage }: { service: Service; isPackage: bool
   const price = formatPrice(service.preco);
   const description = displayDescription(service.descricao, price);
   const Heading = isPackage ? 'h4' : 'h3';
+  const descriptionId = `service-card-description-${service.id}`;
+  const descriptionRef = useRef<HTMLParagraphElement>(null);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [isTruncated, setIsTruncated] = useState(false);
+
+  useEffect(() => {
+    const element = descriptionRef.current;
+    if (!element || !('ResizeObserver' in window)) return;
+
+    const observer = new ResizeObserver(() => {
+      if (element.classList.contains('is-expanded')) return;
+      setIsTruncated(element.scrollHeight > element.clientHeight + 1);
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <li className="service-card">
@@ -269,7 +285,12 @@ function ServiceCard({ service, isPackage }: { service: Service; isPackage: bool
         {price && <strong>{price}</strong>}
         {service.duracao && <span><Clock3 size={14} aria-hidden="true" /> {service.duracao}</span>}
       </p>
-      {description && <p className="service-card-description">{description}</p>}
+      {description && <p id={descriptionId} ref={descriptionRef} className={`service-card-description${isExpanded ? ' is-expanded' : ''}`}>{description}</p>}
+      {description && (isTruncated || isExpanded) && (
+        <button type="button" className="service-card-more" aria-expanded={isExpanded} aria-controls={descriptionId} onClick={() => setIsExpanded((open) => !open)}>
+          {isExpanded ? 'Ver menos' : 'Ver mais'}
+        </button>
+      )}
       <a className="whatsapp-cta service-whatsapp-button" href={whatsappUrl(bookingMessage(service, isPackage))} target="_blank" rel="noreferrer">
         <span className="whatsapp-cta-mark"><WhatsAppIcon size={18} /></span>
         <span className="whatsapp-cta-label">{isPackage ? 'Quero este pacote' : 'Agendar pelo WhatsApp'}</span>

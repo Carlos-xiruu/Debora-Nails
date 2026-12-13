@@ -153,7 +153,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .service-card-meta { display: flex; align-items: center; gap: 14px; margin: 0 0 10px; }
 .service-card-meta strong { color: var(--rose); font-family: var(--font-serif); font-size: 22px; font-weight: 500; }
 .service-card-meta span { display: inline-flex; align-items: center; gap: 5px; color: #dcc3c4; font-size: 14px; }
-.service-card-description { margin: 0 0 18px; color: #dcc3c4; font-size: 15px; line-height: 1.55; }
+.service-card-description { display: -webkit-box; overflow: hidden; margin: 0 0 18px; color: #dcc3c4; font-size: 15px; line-height: 1.55; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
+.service-card-description.is-expanded { display: block; overflow: visible; -webkit-line-clamp: none; line-clamp: none; }
+.service-card-more { align-self: flex-start; min-height: 36px; margin: -14px 0 12px; padding: 0; border: 0; background: transparent; color: var(--rose); font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .service-card .service-whatsapp-button { max-width: none; margin-top: auto; }
 .whatsapp-cta { display: grid; grid-template-columns: 34px 1fr 34px; align-items: center; width: 100%; min-height: 46px; padding: 5px; border: 1px solid transparent; border-radius: 999px; font-size: 15px; font-weight: 600; line-height: 1.2; transition: background .2s ease, border-color .2s ease, color .2s ease; }
 .whatsapp-cta-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #25d366; color: #fff; }
