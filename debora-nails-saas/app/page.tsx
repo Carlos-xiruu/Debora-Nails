@@ -8,7 +8,6 @@ import SiteHeader from './components/SiteHeader';
 import Sobre from './components/Sobre';
 import ServicesShowcase from './components/ServicesShowcase';
 import WhatsAppWidget from './components/WhatsAppWidget';
-import { Marquee } from '@/components/marquee';
 
 const whatsappUrl = (message: string) =>
   `https://wa.me/5547996987519?text=${encodeURIComponent(message)}`;
@@ -18,11 +17,13 @@ export default function Home() {
     <main className="site-shell">
       <SiteHeader />
       <CinematicHero />
-      <Marquee className="statement-marquee spell-marquee" duration={32} pauseOnHover fade={false} aria-label="Feito para você. Cuidado nos detalhes.">
-        <span>feito para você <i>cuidado nos detalhes</i></span>
-        <span>feito para você <i>cuidado nos detalhes</i></span>
-        <span>feito para você <i>cuidado nos detalhes</i></span>
-      </Marquee>
+      <div className="statement-marquee" role="presentation">
+        <div className="statement-track" aria-hidden="true">
+          {[0, 1].map((copia) => (
+            <span key={copia}>feito para você <i>cuidado nos detalhes</i> feito para você <i>cuidado nos detalhes</i></span>
+          ))}
+        </div>
+      </div>
       <Sobre />
       <ServicesShowcase />
       <ExperienceTimeline />
@@ -30,10 +31,10 @@ export default function Home() {
       <Espaco />
       <FAQ />
       <section className="final-cta" aria-labelledby="cta-title">
-        <div className="final-location"><MapPin size={22} aria-hidden="true" /><p>Rua Fritz Hasse, 38 · Jaraguá do Sul</p></div>
+        <div className="final-location"><MapPin size={22} aria-hidden="true" /><p>Rua Fritz Hasse, 38, Centro, Jaraguá do Sul</p></div>
         <div className="final-cta-copy">
           <p className="section-label">Seu próximo cuidado começa aqui</p>
-          <h2 id="cta-title">Vamos criar<br /><em>seu momento?</em></h2>
+          <h2 id="cta-title">Vamos marcar <em>o seu horário?</em></h2>
           <a className="final-action" href={whatsappUrl('Olá, Débora! Gostaria de agendar um horário.')} target="_blank" rel="noreferrer"><MessageCircle size={18} /> Falar com a Débora</a>
         </div>
       </section>

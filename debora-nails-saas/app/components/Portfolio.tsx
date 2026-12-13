@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { TiltCard } from '@/components/tilt-card';
 
 const nailImages = ['/01.jpg', '/vermelha.jpeg', '/02.jpg', '/nude-branca.jpeg', '/delicada.jpeg', '/branca-nude.jpeg', '/roxa.jpeg', '/nude-dourada.jpeg'];
 const makeupImages = ['/make01.jpeg', '/make-loira.jpeg', '/make-rabico.jpeg', '/make02.jpeg', '/make-batomv.jpeg', '/make03.jpeg', '/make-menina.jpg', '/make04.jpeg'];
@@ -51,7 +50,7 @@ function PortfolioRail({ title, images, aspect, onSelect }: { title: string; ima
             </button>
           );
           return (
-            index === 0 ? <TiltCard key={image} className="portfolio-feature-tilt" tiltLimit={5} scale={1.015} perspective={1100} effect="gravitate">{card}</TiltCard> : <div key={image} className="portfolio-card-frame">{card}</div>
+            <div key={image} className={`portfolio-card-frame${index === 0 ? " portfolio-card-frame-feature" : ""}`}>{card}</div>
           );
         })}
       </div>
@@ -90,8 +89,8 @@ export default function Portfolio() {
     <section id="portfolio" className="portfolio-section">
       <div className="portfolio-container">
         <div className="portfolio-heading">
-          <span>Galeria de arte</span>
-          <h2>Transformações reais,<br /><em>beleza que acompanha você.</em></h2>
+          <span>Trabalhos recentes</span>
+          <h2>Transformações reais, <em>feitas no estúdio.</em></h2>
           <p>Deslize para conhecer alguns dos trabalhos realizados no estúdio.</p>
         </div>
 
@@ -115,7 +114,7 @@ export default function Portfolio() {
         <div className="portfolio-lightbox" role="dialog" aria-modal="true" aria-label={selectedImage.alt} onClick={() => setSelectedImage(null)}>
           <button ref={closeButtonRef} className="portfolio-lightbox-close" type="button" aria-label="Fechar imagem ampliada" onClick={() => setSelectedImage(null)}><X size={22} /></button>
           <div className="portfolio-lightbox-image" onClick={(event) => event.stopPropagation()}>
-            <Image src={selectedImage.src} alt={selectedImage.alt} fill sizes="100vw" className="object-contain" priority />
+            <Image src={selectedImage.src} alt={selectedImage.alt} fill sizes="100vw" className="object-contain" />
           </div>
         </div>
       )}

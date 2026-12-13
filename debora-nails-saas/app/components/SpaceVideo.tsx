@@ -45,7 +45,7 @@ export default function SpaceVideo() {
 
   return (
     <div className="space-video-player">
-      <video ref={videoRef} autoPlay loop muted playsInline preload="metadata" poster="/capa.PNG" onError={() => setHasError(true)} aria-label="Vídeo do ambiente do ateliê">
+      <video ref={videoRef} autoPlay loop muted playsInline preload="metadata" onError={() => setHasError(true)} aria-label="Vídeo do ambiente do ateliê">
         <source src="/espaco.mp4" type="video/mp4" />
         Seu navegador não suporta a reprodução deste vídeo.
       </video>

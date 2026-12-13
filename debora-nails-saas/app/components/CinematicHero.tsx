@@ -1,9 +1,6 @@
-'use client';
-
 import Image from 'next/image';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
-import { useState } from 'react';
+import { ArrowDown } from 'lucide-react';
+import capa from '@/public/capanova.jpeg';
 
 const whatsappUrl = 'https://wa.me/5547996987519?text=Ol%C3%A1%2C%20D%C3%A9bora!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio.';
 
@@ -37,48 +34,33 @@ function TopCoatBrush() {
 }
 
 export default function CinematicHero() {
-  const reducedMotion = useReducedMotion();
-  const [imageReady, setImageReady] = useState(false);
-  const scene = !reducedMotion && imageReady;
-
   return (
-    <section id="inicio" className={`cinematic-hero${scene ? ' cinematic-hero--animated' : ''}`} aria-labelledby="hero-title">
+    <section id="inicio" className="cinematic-hero" aria-labelledby="hero-title">
       <div className="cinematic-image">
         <Image
-          src="/nude-branca.jpeg"
-          alt="Unhas rosé com pontas brancas e detalhes dourados realizadas pela Débora Nails"
+          src={capa}
+          alt="Mão com unhas amendoadas em francesinha vermelha feitas pela Débora"
           fill
-          priority
-          sizes="100vw"
+          preload
+          placeholder="blur"
+          sizes="(min-width: 1024px) 62vw, 100vw"
           className="object-cover"
-          onLoad={() => setImageReady(true)}
         />
       </div>
       <div className="cinematic-wash" aria-hidden="true" />
+      <div className="top-coat-gloss" aria-hidden="true" />
+      <div className="top-coat-brush" aria-hidden="true"><TopCoatBrush /></div>
+
       <div className="cinematic-content">
-        <p className="cinematic-kicker">Débora Nails · Jaraguá do Sul</p>
-        <h1 id="hero-title"><span>O detalhe</span> <em>muda tudo.</em></h1>
-        <p className="cinematic-description">Um toque de brilho, técnica e cuidado para revelar a sua melhor versão.</p>
-        <a className="cinematic-action" href={whatsappUrl} target="_blank" rel="noreferrer">Agendar meu momento <ArrowUpRight size={18} aria-hidden="true" /></a>
+        <div className="cinematic-title">
+          <p className="cinematic-kicker">Nail designer em Jaraguá do Sul</p>
+          <h1 id="hero-title"><span>O detalhe</span> <em>muda tudo.</em></h1>
+        </div>
+        <div className="cinematic-booking">
+          <p className="cinematic-description">Alongamento, banho de gel e esmaltação com técnica e calma, para unhas que duram de verdade.</p>
+          <a className="cinematic-action" href={whatsappUrl} target="_blank" rel="noreferrer">Agendar pelo WhatsApp</a>
+        </div>
       </div>
-      {scene && (
-        <>
-          <motion.div
-            className="top-coat-gloss"
-            initial={{ opacity: 0, scaleX: 0, x: '-28vw', y: '-15vh' }}
-            animate={{ opacity: [0, 0, .82, .35, 0], scaleX: [0, .2, 1, 1.15, 1.2], x: ['-28vw', '-5vw', '20vw', '54vw', '80vw'], y: ['-15vh', '-4vh', '7vh', '17vh', '25vh'] }}
-            transition={{ duration: 2.35, delay: .55, ease: 'easeInOut', times: [0, .18, .46, .75, 1] }}
-          />
-          <motion.div
-            className="top-coat-brush"
-            initial={{ opacity: 0, x: '-20vw', y: '-58vh', rotate: 28 }}
-            animate={{ opacity: [0, 1, 1, 0], x: ['-20vw', '5vw', '42vw', '72vw'], y: ['-58vh', '-24vh', '9vh', '34vh'], rotate: [28, 26, 22, 18] }}
-            transition={{ duration: 2.25, delay: .35, ease: [0.22, 0.72, 0.22, 1], times: [0, .15, .74, 1] }}
-          >
-            <TopCoatBrush />
-          </motion.div>
-        </>
-      )}
       <a className="cinematic-scroll" href="#sobre"><span>Conheça o estúdio</span><ArrowDown size={17} aria-hidden="true" /></a>
     </section>
   );

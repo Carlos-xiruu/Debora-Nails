@@ -1,21 +1,21 @@
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans, Playfair_Display } from 'next/font/google';
+import { Instrument_Sans, Bodoni_Moda } from 'next/font/google';
 import './globals.css';
 
-const jakarta = Plus_Jakarta_Sans({
+const instrumentSans = Instrument_Sans({
   subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
 });
 
-const playfair = Playfair_Display({
+const bodoni = Bodoni_Moda({
   subsets: ['latin'],
   variable: '--font-serif',
   display: 'swap',
 });
 
 export const viewport: Viewport = {
-  themeColor: '#0A0205',
+  themeColor: '#1b100d',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -63,8 +63,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${jakarta.variable} ${playfair.variable}`}>
-      <body className="bg-[#0A0205] text-white antialiased">
+    <html lang="pt-BR" className={`${instrumentSans.variable} ${bodoni.variable}`}>
+      <body>
         {children}
       </body>
     </html>
