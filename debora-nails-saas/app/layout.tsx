@@ -22,6 +22,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://deboranails.com.br'),
   title: 'Debora Nails | Unhas e Maquiagem em Jaraguá do Sul',
   description: 'Unhas, maquiagem e cuidado em cada detalhe para você se sentir bem em Jaraguá do Sul.',
   manifest: '/manifest-landing.json',
@@ -44,10 +45,10 @@ export const metadata: Metadata = {
     url: 'https://deboranails.com.br',
     images: [
       {
-        url: '/metadados.png',
-        width: 800,
-        height: 800,
-        alt: 'Debora Silva - Nail Designer',
+        url: '/og-debora.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'Débora Silva, nail designer, segurando três esmaltes em gel no estúdio',
       },
     ],
     locale: 'pt_BR',
@@ -57,7 +58,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Debora Nails | Unhas e Maquiagem',
     description: 'Unhas, maquiagem e cuidado em cada detalhe.',
-    images: ['/metadados.png'],
+    images: ['/og-debora.jpg'],
   },
 };
 
