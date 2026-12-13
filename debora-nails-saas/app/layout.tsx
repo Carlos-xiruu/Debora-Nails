@@ -10,8 +10,6 @@ const instrumentSans = Instrument_Sans({
 
 const bodoni = Bodoni_Moda({
   subsets: ['latin'],
-  style: ['normal', 'italic'],
-  axes: ['opsz'],
   variable: '--font-serif',
   display: 'swap',
 });

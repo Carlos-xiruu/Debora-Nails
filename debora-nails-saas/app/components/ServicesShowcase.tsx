@@ -54,6 +54,10 @@ const storageReference = (value: string): ImageReference | undefined => {
   return bucket && path.length ? { bucket, path: path.join('/') } : undefined;
 };
 
+const bookingMessage = (service: Service, isPackage: boolean) => isPackage
+  ? `Olá, Debora! Tenho interesse no pacote: ${service.nome}`
+  : `Olá, Debora! Gostaria de agendar um horário para o serviço: ${service.nome}`;
+
 const getServiceImage = (service: Service) => {
   const value = service.imagens?.map(readText).find(Boolean) ?? imageFields.map((field) => readText(service[field])).find(Boolean);
   if (!value) return undefined;
@@ -140,19 +144,24 @@ export default function ServicesShowcase() {
     setPhotoId(id);
   };
 
-  const renderRows = (items: Service[], isPackage: boolean) => (
-    <ul className="service-list">
-      {items.map((service) => (
-        <ServiceRow
-          key={service.id}
-          service={service}
-          isPackage={isPackage}
-          isOpen={openId === service.id}
-          onToggle={() => toggle(service.id)}
-          onPreview={() => setPhotoId(service.id)}
-        />
-      ))}
-    </ul>
+  const renderGroup = (items: Service[], isPackage: boolean) => (
+    <>
+      <ul className="service-list">
+        {items.map((service) => (
+          <ServiceRow
+            key={service.id}
+            service={service}
+            isPackage={isPackage}
+            isOpen={openId === service.id}
+            onToggle={() => toggle(service.id)}
+            onPreview={() => setPhotoId(service.id)}
+          />
+        ))}
+      </ul>
+      <ul className="service-rail">
+        {items.map((service) => <ServiceCard key={service.id} service={service} isPackage={isPackage} />)}
+      </ul>
+    </>
   );
 
   return (
@@ -174,14 +183,15 @@ export default function ServicesShowcase() {
             </figure>
 
             <div className="service-menu-lists" onMouseLeave={() => setPhotoId((current) => openId ?? current)}>
-              {individualServices.length > 0 && renderRows(individualServices, false)}
+              <p className="service-rail-hint">Deslize para o lado para ver todos.</p>
+              {individualServices.length > 0 && renderGroup(individualServices, false)}
               {packages.length > 0 && (
                 <div className="service-group">
                   <div className="service-group-heading">
                     <h3>Pacotes e assinaturas</h3>
                     <p>Constância para suas unhas estarem sempre impecáveis.</p>
                   </div>
-                  {renderRows(packages, true)}
+                  {renderGroup(packages, true)}
                 </div>
               )}
             </div>
@@ -219,9 +229,6 @@ function ServiceRow({ service, isPackage, isOpen, onToggle, onPreview }: {
 }) {
   const price = formatPrice(service.preco);
   const description = displayDescription(service.descricao, price);
-  const action = isPackage
-    ? `Olá, Debora! Tenho interesse no pacote: ${service.nome}`
-    : `Olá, Debora! Gostaria de agendar um horário para o serviço: ${service.nome}`;
   const buttonId = `service-button-${service.id}`;
   const panelId = `service-panel-${service.id}`;
   const Heading = isPackage ? 'h4' : 'h3';
@@ -238,14 +245,35 @@ function ServiceRow({ service, isPackage, isOpen, onToggle, onPreview }: {
       </Heading>
       {isOpen && (
         <div id={panelId} role="region" aria-labelledby={buttonId} className="service-row-panel">
-          <ServiceImage service={service} className="service-row-photo" />
           {description && <p>{description}</p>}
-          <a className="whatsapp-cta service-whatsapp-button" href={whatsappUrl(action)} target="_blank" rel="noreferrer">
+          <a className="whatsapp-cta service-whatsapp-button" href={whatsappUrl(bookingMessage(service, isPackage))} target="_blank" rel="noreferrer">
             <span className="whatsapp-cta-mark"><WhatsAppIcon size={18} /></span>
             <span className="whatsapp-cta-label">{isPackage ? 'Quero este pacote' : 'Agendar pelo WhatsApp'}</span>
           </a>
         </div>
       )}
+    </li>
+  );
+}
+
+function ServiceCard({ service, isPackage }: { service: Service; isPackage: boolean }) {
+  const price = formatPrice(service.preco);
+  const description = displayDescription(service.descricao, price);
+  const Heading = isPackage ? 'h4' : 'h3';
+
+  return (
+    <li className="service-card">
+      <ServiceImage service={service} className="service-card-photo" />
+      <Heading className="service-card-name">{service.nome}</Heading>
+      <p className="service-card-meta">
+        {price && <strong>{price}</strong>}
+        {service.duracao && <span><Clock3 size={14} aria-hidden="true" /> {service.duracao}</span>}
+      </p>
+      {description && <p className="service-card-description">{description}</p>}
+      <a className="whatsapp-cta service-whatsapp-button" href={whatsappUrl(bookingMessage(service, isPackage))} target="_blank" rel="noreferrer">
+        <span className="whatsapp-cta-mark"><WhatsAppIcon size={18} /></span>
+        <span className="whatsapp-cta-label">{isPackage ? 'Quero este pacote' : 'Agendar pelo WhatsApp'}</span>
+      </a>
     </li>
   );
 }
