@@ -17,7 +17,6 @@ export default function FAQ() {
   return (
     <section className="faq-section" aria-labelledby="faq-title">
       <div className="faq-heading">
-        <span className="section-label">Para você se planejar</span>
         <h2 id="faq-title">Dúvidas frequentes</h2>
       </div>
       <div className="faq-list">

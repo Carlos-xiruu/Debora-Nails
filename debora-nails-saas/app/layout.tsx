@@ -10,6 +10,8 @@ const instrumentSans = Instrument_Sans({
 
 const bodoni = Bodoni_Moda({
   subsets: ['latin'],
+  style: ['normal', 'italic'],
+  axes: ['opsz'],
   variable: '--font-serif',
   display: 'swap',
 });
@@ -48,7 +50,7 @@ export const metadata: Metadata = {
         url: '/og-debora.jpg',
         width: 1200,
         height: 630,
-        alt: 'Débora Silva, nail designer, segurando três esmaltes em gel no estúdio',
+        alt: 'Debora Silva, nail designer, segurando três esmaltes em gel no estúdio',
       },
     ],
     locale: 'pt_BR',

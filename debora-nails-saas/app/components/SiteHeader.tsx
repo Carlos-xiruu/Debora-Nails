@@ -10,7 +10,7 @@ const links = [
   { href: '#espaco', label: 'O espaço' },
 ];
 
-const whatsappUrl = 'https://wa.me/5547996987519?text=Ol%C3%A1%2C%20D%C3%A9bora!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio.';
+const whatsappUrl = 'https://wa.me/5547996987519?text=Ol%C3%A1%2C%20Debora!%20Gostaria%20de%20agendar%20um%20hor%C3%A1rio.';
 
 export default function SiteHeader() {
   const [isOpen, setIsOpen] = useState(false);
@@ -28,7 +28,7 @@ export default function SiteHeader() {
     <header className="site-header">
       <div className="header-inner">
         <a className="brand" href="#inicio" aria-label="Debora Nails, início" onClick={closeMenu}>
-          <span><strong>Débora</strong><small>Nails & beauty</small></span>
+          <span><strong>Debora</strong><small>Nails & beauty</small></span>
         </a>
 
         <div className="header-controls">

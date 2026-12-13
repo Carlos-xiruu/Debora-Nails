@@ -89,8 +89,7 @@ export default function Portfolio() {
     <section id="portfolio" className="portfolio-section">
       <div className="portfolio-container">
         <div className="portfolio-heading">
-          <span>Trabalhos recentes</span>
-          <h2>Transformações reais, <em>feitas no estúdio.</em></h2>
+          <h2>Transformações reais, feitas no estúdio.</h2>
           <p>Deslize para conhecer alguns dos trabalhos realizados no estúdio.</p>
         </div>
 

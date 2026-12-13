@@ -35,7 +35,7 @@ export default function Home() {
         <div className="final-cta-copy">
           <p className="section-label">Seu próximo cuidado começa aqui</p>
           <h2 id="cta-title">Vamos marcar <em>o seu horário?</em></h2>
-          <a className="final-action" href={whatsappUrl('Olá, Débora! Gostaria de agendar um horário.')} target="_blank" rel="noreferrer"><MessageCircle size={18} /> Falar com a Débora</a>
+          <a className="final-action" href={whatsappUrl('Olá, Debora! Gostaria de agendar um horário.')} target="_blank" rel="noreferrer"><MessageCircle size={18} /> Falar com a Debora</a>
         </div>
       </section>
       <WhatsAppWidget />

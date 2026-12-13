@@ -1,7 +1,7 @@
 {
   "name": "Admin Debora Nails",
   "short_name": "Admin",
-  "description": "Painel de Gestão da Débora",
+  "description": "Painel de Gestão da Debora",
   "start_url": "/dashboard",
   "display": "standalone",
   "background_color": "#0A0205",

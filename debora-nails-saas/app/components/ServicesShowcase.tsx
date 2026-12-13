@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Clock3, ImageOff, Sparkles } from 'lucide-react';
+import { ArrowRight, Clock3, ImageOff, Minus, Plus, Sparkles } from 'lucide-react';
 import { servicesStorageBucket, supabase, supabaseUrl } from '../lib/supabase';
 import Reveal from './Reveal';
 import WhatsAppIcon from './WhatsAppIcon';
@@ -81,6 +81,8 @@ const getServiceImage = (service: Service) => {
 export default function ServicesShowcase() {
   const [services, setServices] = useState<Service[]>([]);
   const [status, setStatus] = useState<'idle' | 'loading' | 'ready' | 'error'>('idle');
+  const [openId, setOpenId] = useState<Service['id'] | null>(null);
+  const [photoId, setPhotoId] = useState<Service['id'] | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -112,7 +114,11 @@ export default function ServicesShowcase() {
           return;
         }
 
-        setServices((data ?? []) as Service[]);
+        const loaded = (data ?? []) as Service[];
+        const first = loaded.find((service) => !service.is_pacote) ?? loaded[0];
+        setServices(loaded);
+        setOpenId(first?.id ?? null);
+        setPhotoId(first?.id ?? null);
         setStatus('ready');
       };
       void loadServices();
@@ -127,33 +133,57 @@ export default function ServicesShowcase() {
 
   const individualServices = services.filter((service) => !service.is_pacote);
   const packages = services.filter((service) => service.is_pacote);
+  const photoService = services.find((service) => service.id === photoId) ?? services[0];
+
+  const toggle = (id: Service['id']) => {
+    setOpenId((current) => (current === id ? null : id));
+    setPhotoId(id);
+  };
+
+  const renderRows = (items: Service[], isPackage: boolean) => (
+    <ul className="service-list">
+      {items.map((service) => (
+        <ServiceRow
+          key={service.id}
+          service={service}
+          isPackage={isPackage}
+          isOpen={openId === service.id}
+          onToggle={() => toggle(service.id)}
+          onPreview={() => setPhotoId(service.id)}
+        />
+      ))}
+    </ul>
+  );
 
   return (
     <section id="servicos" className="services-section" ref={sectionRef}>
       <div className="services-container">
         <Reveal className="services-heading">
-          <span className="services-eyebrow"><Sparkles size={14} /> Especialidades</span>
-          <h2>Seu ritual de beleza,<br /><em>do seu jeito.</em></h2>
-          <p>Escolha o cuidado que combina com você e fale diretamente com a Débora para encontrar seu horário.</p>
+          <h2>Seu ritual de beleza, do seu jeito.</h2>
+          <p>Escolha o cuidado que combina com você e fale diretamente com a Debora para encontrar seu horário.</p>
         </Reveal>
 
-        {status === 'loading' && <LoadingCards />}
-        {status === 'error' && <ServicesMessage title="Não foi possível carregar os serviços agora." description="Fale diretamente com a Débora pelo WhatsApp para conhecer as opções disponíveis." />}
-        {status === 'ready' && individualServices.length === 0 && <ServicesMessage title="Novos cuidados estão sendo preparados." description="Fale com a Débora para conhecer os serviços disponíveis." />}
-        {status === 'ready' && individualServices.length > 0 && (
-          <div className="services-grid">
-            {individualServices.map((service, index) => <Reveal key={service.id} delay={Math.min(index * 80, 160)}><ServiceCard service={service} /></Reveal>)}
-          </div>
-        )}
+        {status === 'loading' && <LoadingRows />}
+        {status === 'error' && <ServicesMessage title="Não foi possível carregar os serviços agora." description="Fale diretamente com a Debora pelo WhatsApp para conhecer as opções disponíveis." />}
+        {status === 'ready' && services.length === 0 && <ServicesMessage title="Novos cuidados estão sendo preparados." description="Fale com a Debora para conhecer os serviços disponíveis." />}
+        {status === 'ready' && photoService && (
+          <div className="service-menu">
+            <figure className="service-menu-photo">
+              <ServiceImage service={photoService} className="service-menu-frame" />
+              <figcaption>{photoService.nome}</figcaption>
+            </figure>
 
-        {status === 'ready' && packages.length > 0 && (
-          <div className="packages-showcase">
-            <div className="packages-heading">
-              <span>Planos de cuidado</span>
-              <h3>Constância para suas unhas estarem sempre impecáveis.</h3>
-            </div>
-            <div className="packages-grid">
-              {packages.map((service) => <ServiceCard key={service.id} service={service} isPackage />)}
+            <div className="service-menu-lists" onMouseLeave={() => setPhotoId((current) => openId ?? current)}>
+              {individualServices.length > 0 && renderRows(individualServices, false)}
+              {packages.length > 0 && (
+                <div className="service-group">
+                  <div className="service-group-heading">
+                    <h3>Pacotes e assinaturas</h3>
+                    <p>Constância para suas unhas estarem sempre impecáveis.</p>
+                  </div>
+                  {renderRows(packages, true)}
+                </div>
+              )}
             </div>
           </div>
         )}
@@ -162,46 +192,66 @@ export default function ServicesShowcase() {
   );
 }
 
-function ServiceCard({ service, isPackage = false }: { service: Service; isPackage?: boolean }) {
-  const price = formatPrice(service.preco);
-  const description = displayDescription(service.descricao, price);
+function ServiceImage({ service, className }: { service: Service; className: string }) {
   const image = getServiceImage(service);
-  const [imageFailed, setImageFailed] = useState(false);
-  const action = isPackage
-    ? `Olá, Débora! Tenho interesse no pacote: ${service.nome}`
-    : `Olá, Débora! Gostaria de agendar um horário para o serviço: ${service.nome}`;
+  const [failedImage, setFailedImage] = useState<string | null>(null);
 
   return (
-    <article className={`premium-service-card${isPackage ? ' premium-service-card-package' : ''}`}>
-      <div className="service-media">
-        {image && !imageFailed ? (
-          <img src={image} alt={service.nome} className="service-image" loading="lazy" decoding="async" fetchPriority="low" onError={() => setImageFailed(true)} />
-        ) : (
-          <div className="service-image-fallback" role="img" aria-label={`Imagem indisponível para ${service.nome}`}>
-            <ImageOff size={25} strokeWidth={1.4} />
-            <span>Debora Nails</span>
-          </div>
-        )}
-        {price && <span className="service-price">{price}</span>}
-        {isPackage && <span className="service-package-label">Pacote</span>}
-      </div>
-      <div className="service-content">
-        <div className="service-title-row">
-          <h3>{service.nome}</h3>
-          {service.duracao && <span className="service-time"><Clock3 size={15} /> {service.duracao}</span>}
+    <div className={className}>
+      {image && image !== failedImage ? (
+        <img key={image} src={image} alt={service.nome} className="service-image" loading="lazy" decoding="async" onError={() => setFailedImage(image)} />
+      ) : (
+        <div className="service-image-fallback" role="img" aria-label={`Imagem indisponível para ${service.nome}`}>
+          <ImageOff size={25} strokeWidth={1.4} />
+          <span>Debora Nails</span>
         </div>
-        {description && <p>{description}</p>}
-        <a className="whatsapp-cta service-whatsapp-button" href={whatsappUrl(action)} target="_blank" rel="noreferrer">
-          <span className="whatsapp-cta-mark"><WhatsAppIcon size={18} /></span>
-          <span className="whatsapp-cta-label">{isPackage ? 'Quero este pacote' : 'Agendar pelo WhatsApp'}</span>
-        </a>
-      </div>
-    </article>
+      )}
+    </div>
   );
 }
 
-function LoadingCards() {
-  return <div className="services-grid" aria-label="Carregando serviços">{[1, 2, 3].map((item) => <div className="service-loading-card" key={item} />)}</div>;
+function ServiceRow({ service, isPackage, isOpen, onToggle, onPreview }: {
+  service: Service;
+  isPackage: boolean;
+  isOpen: boolean;
+  onToggle: () => void;
+  onPreview: () => void;
+}) {
+  const price = formatPrice(service.preco);
+  const description = displayDescription(service.descricao, price);
+  const action = isPackage
+    ? `Olá, Debora! Tenho interesse no pacote: ${service.nome}`
+    : `Olá, Debora! Gostaria de agendar um horário para o serviço: ${service.nome}`;
+  const buttonId = `service-button-${service.id}`;
+  const panelId = `service-panel-${service.id}`;
+  const Heading = isPackage ? 'h4' : 'h3';
+
+  return (
+    <li className={`service-row${isOpen ? ' is-open' : ''}`} onMouseEnter={onPreview}>
+      <Heading className="service-row-heading">
+        <button id={buttonId} type="button" className="service-row-button" aria-expanded={isOpen} aria-controls={isOpen ? panelId : undefined} onClick={onToggle} onFocus={onPreview}>
+          <span className="service-row-name">{service.nome}</span>
+          {service.duracao && <span className="service-row-time"><Clock3 size={14} aria-hidden="true" /> {service.duracao}</span>}
+          {price && <span className="service-row-price">{price}</span>}
+          <span className="service-row-toggle" aria-hidden="true">{isOpen ? <Minus size={18} /> : <Plus size={18} />}</span>
+        </button>
+      </Heading>
+      {isOpen && (
+        <div id={panelId} role="region" aria-labelledby={buttonId} className="service-row-panel">
+          <ServiceImage service={service} className="service-row-photo" />
+          {description && <p>{description}</p>}
+          <a className="whatsapp-cta service-whatsapp-button" href={whatsappUrl(action)} target="_blank" rel="noreferrer">
+            <span className="whatsapp-cta-mark"><WhatsAppIcon size={18} /></span>
+            <span className="whatsapp-cta-label">{isPackage ? 'Quero este pacote' : 'Agendar pelo WhatsApp'}</span>
+          </a>
+        </div>
+      )}
+    </li>
+  );
+}
+
+function LoadingRows() {
+  return <div className="service-loading" aria-label="Carregando serviços">{[1, 2, 3, 4, 5].map((item) => <div className="service-loading-row" key={item} />)}</div>;
 }
 
 function ServicesMessage({ title, description }: { title: string; description: string }) {
@@ -210,7 +260,7 @@ function ServicesMessage({ title, description }: { title: string; description: s
       <Sparkles size={22} />
       <h3>{title}</h3>
       <p>{description}</p>
-      <a href={whatsappUrl('Olá, Débora! Gostaria de conhecer os serviços disponíveis.')} target="_blank" rel="noreferrer">Falar no WhatsApp <ArrowRight size={16} /></a>
+      <a href={whatsappUrl('Olá, Debora! Gostaria de conhecer os serviços disponíveis.')} target="_blank" rel="noreferrer">Falar no WhatsApp <ArrowRight size={16} /></a>
     </div>
   );
 }

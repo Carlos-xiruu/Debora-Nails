@@ -33,7 +33,7 @@ export default function LoginPage() {
         const { data, error } = await supabase.auth.signInWithPassword({ email, password: senha });
         if (error) throw new Error('E-mail ou senha incorretos.');
         
-        // Verifica se é a Débora (Admin) ou Cliente para redirecionar
+        // Verifica se é a Debora (Admin) ou Cliente para redirecionar
         window.location.href = data.user?.email === 'debora199917silva@gmail.com' ? '/dashboard' : '/';
       } 
       
