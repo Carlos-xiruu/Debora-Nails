@@ -158,8 +158,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .service-title-row h3 { margin: 0; font-family: var(--font-serif); font-size: 28px; font-weight: 500; line-height: 1.05; }
 .service-time { display: inline-flex; align-items: center; gap: 5px; color: var(--rose); font-size: 14px; white-space: nowrap; }
 .service-content > p { flex: 1; margin: 14px 0 20px; color: #dcc3c4; font-size: 15px; line-height: 1.6; }
-.service-whatsapp-button { display: flex; align-items: center; gap: 8px; margin-top: auto; color: #fff; font-size: 15px; font-weight: 600; }
-.service-whatsapp-button:hover { color: var(--rose); }
+.whatsapp-cta { display: grid; grid-template-columns: 34px 1fr 34px; align-items: center; width: 100%; min-height: 46px; padding: 5px; border: 1px solid transparent; border-radius: 999px; font-size: 15px; font-weight: 600; line-height: 1.2; transition: background .2s ease, border-color .2s ease, color .2s ease; }
+.whatsapp-cta-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #25d366; color: #fff; }
+.whatsapp-cta-label { padding: 0 8px; text-align: center; }
+.whatsapp-cta-solid { background: var(--wine); color: #fff; }
+.whatsapp-cta-solid:hover { background: var(--ink); }
+.service-whatsapp-button { margin-top: auto; border-color: rgba(255, 247, 243, .3); color: #fff7f3; }
+.service-whatsapp-button:hover { border-color: #fff7f3; background: #fff7f3; color: var(--ink); }
 .service-image-fallback { height: 100%; display: grid; place-content: center; justify-items: center; gap: 8px; color: var(--rose); font-size: 14px; }
 .packages-showcase { margin-top: 72px; }
 .packages-heading { max-width: 600px; margin: 0 0 26px; }
@@ -273,8 +278,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-vis
 .whatsapp-greeting-heading strong, .whatsapp-greeting-heading span { display: block; }
 .whatsapp-greeting-heading strong { color: var(--ink); font-size: 15px; }
 .whatsapp-greeting-heading span { margin-top: 2px; color: #8b6870; font-size: 13px; }
-.whatsapp-greeting p { margin: 12px 0 10px; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
-.whatsapp-greeting a { display: inline-flex; padding: 4px 0; color: var(--wine); font-size: 14px; font-weight: 600; }
+.whatsapp-greeting p { margin: 12px 0 14px; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
 .whatsapp-greeting-close { position: absolute; z-index: 2; top: 7px; right: 7px; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--wine); cursor: pointer; transition: background .2s ease; }
 .whatsapp-greeting-close:hover { background: #f0ded8; }
 .whatsapp-launcher { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #25d366; color: #fff; box-shadow: 0 8px 22px rgba(0, 0, 0, .2); transition: transform .2s ease; }

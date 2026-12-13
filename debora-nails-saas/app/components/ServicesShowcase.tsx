@@ -1,9 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Clock3, ImageOff, MessageCircle, Sparkles } from 'lucide-react';
+import { ArrowRight, Clock3, ImageOff, Sparkles } from 'lucide-react';
 import { servicesStorageBucket, supabase, supabaseUrl } from '../lib/supabase';
 import Reveal from './Reveal';
+import WhatsAppIcon from './WhatsAppIcon';
 
 type Service = {
   id: string | number;
@@ -190,8 +191,9 @@ function ServiceCard({ service, isPackage = false }: { service: Service; isPacka
           {service.duracao && <span className="service-time"><Clock3 size={15} /> {service.duracao}</span>}
         </div>
         {description && <p>{description}</p>}
-        <a className="service-whatsapp-button" href={whatsappUrl(action)} target="_blank" rel="noreferrer">
-          <MessageCircle size={18} /> {isPackage ? 'Tenho interesse' : 'Agendar pelo WhatsApp'} <ArrowRight size={17} />
+        <a className="whatsapp-cta service-whatsapp-button" href={whatsappUrl(action)} target="_blank" rel="noreferrer">
+          <span className="whatsapp-cta-mark"><WhatsAppIcon size={18} /></span>
+          <span className="whatsapp-cta-label">{isPackage ? 'Quero este pacote' : 'Agendar pelo WhatsApp'}</span>
         </a>
       </div>
     </article>
